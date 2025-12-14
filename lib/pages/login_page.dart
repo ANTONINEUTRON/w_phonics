@@ -18,51 +18,33 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: CustomButton(),
       backgroundColor: Theme.of(context).primaryColor,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 24),
-            child: Column(
-              spacing: 10.0,
-              children: [
-                Image.asset(
-                  "assets/images/mouse_nobg.png",
-                  width: 250,
-                  height: 250,
-                ),
-                Text(
-                  "Welcome back! Let's return to your phonics learning journey",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20.0,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                CustomTextField(label: "email", controller: emailController),
-
-                PassswordTextfield(controller: passwordController),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Text(
-                      "Forgot Password",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
-                ),
-
-                CustomButton(
-                  onPressed: () {
-                    _loginUser();
-                  },
-                ),
-              ],
-            ),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            spacing: 10.0,
+            children: [
+              Image.asset(
+                "assets/images/mouse_nobg.png",
+                width: 250,
+                height: 250,
+              ),
+              Text("Welcome back! Let's return to your phonics learning journey", textAlign:TextAlign.center,style:  TextStyle(
+                color: Colors.white, fontSize: 20.0, fontWeight: FontWeight.w600, 
+              ),),
+              CustomTextField(label: "email"),
+            
+              CustomTextField(label: "password", suffixIcon: Icon(Icons.visibility,color: Colors.white,) ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text("Forgot Password", style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),),
+                ],
+              ),
+            
+            ],
           ),
         ),
       ),
@@ -89,8 +71,8 @@ class _LoginPageState extends State<LoginPage> {
 }
 
 class CustomButton extends StatelessWidget {
-  const CustomButton({super.key, required this.onPressed});
-  final Function() onPressed;
+  const CustomButton({super.key,  this.onPressed});
+  final Function()? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -99,10 +81,21 @@ class CustomButton extends StatelessWidget {
         padding: const EdgeInsets.all(8.0),
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            fixedSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.7),
+            fixedSize: Size.fromWidth(
+              MediaQuery.sizeOf(context).width * 0.7,
+            ),
           ),
-          onPressed: onPressed,
-
+          onPressed: () {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return HomePage();
+                },
+              ),
+            );
+          },
+                  
           child: Text("Sign In"),
         ),
       ),
