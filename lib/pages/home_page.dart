@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:w_phonics/pages/lessons_page.dart';
 import 'package:w_phonics/pages/profile_page.dart';
 import 'package:w_phonics/widgets/custom_tab_controller.dart';
+import 'package:w_phonics/pages/pupils_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -18,7 +19,7 @@ class _HomePageState extends State<HomePage>
   void initState() {
     super.initState();
 
-    tabController = TabController(length: 2, vsync: this);
+    tabController = TabController(length: 3, vsync: this);
   }
 
   @override
@@ -28,7 +29,7 @@ class _HomePageState extends State<HomePage>
         controller: tabController,
         children: [LessonsPage(), ProfilePage()],
       ),
-      bottomNavigationBar: CustomBottomNavigation(tabController: tabController,),
+      bottomNavigationBar: CustomBottomNavigation(tabController: tabController),
     );
   }
 }

@@ -18,33 +18,26 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
-      decoration: InputDecoration(context
-      ),
-      style:TextField(context
-      color: Colors.white,
-      ),
       controller: controller,
       obscureText: obscureText,
       keyboardType: textInputType,
 
+      style: const TextStyle(color: Colors.white, fontSize: 16),
+      cursorColor: Colors.white,
+
       decoration: InputDecoration(
+        labelText: label,
+        labelStyle: const TextStyle(color: Colors.white70),
         suffixIcon: suffixIcon,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Colors.white),
+          borderSide: const BorderSide(color: Colors.white),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Colors.white),
+          borderSide: const BorderSide(color: Colors.white),
         ),
-        fillColor: Colors.white,
-        labelText: label,
-        labelStyle: TextStyle(color: Colors.white),
-        focusColor: Colors.white,
-        
       ),
-      cursorColor: Colors.white,
-      
     );
   }
 }
