@@ -9,6 +9,7 @@ class CustomTextField extends StatelessWidget {
     this.textInputType = TextInputType.text,
     this.suffixIcon,
   });
+
   final String label;
   final TextEditingController? controller;
   final bool obscureText;
@@ -21,25 +22,23 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       obscureText: obscureText,
       keyboardType: textInputType,
-
+      style: const TextStyle(color: Colors.white), // added only this line
+      cursorColor: Colors.white,
       decoration: InputDecoration(
         suffixIcon: suffixIcon,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Colors.white),
+          borderSide: const BorderSide(color: Colors.white),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: Colors.white),
+          borderSide: const BorderSide(color: Colors.white),
         ),
         fillColor: Colors.white,
         labelText: label,
-        labelStyle: TextStyle(color: Colors.white),
+        labelStyle: const TextStyle(color: Colors.white), // keep as-is
         focusColor: Colors.white,
-        
       ),
-      cursorColor: Colors.white,
-      
     );
   }
 }
