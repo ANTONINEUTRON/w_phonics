@@ -18,6 +18,11 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      decoration: InputDecoration(context
+      ),
+      style:TextField(context
+      color: Colors.white,
+      ),
       controller: controller,
       obscureText: obscureText,
       keyboardType: textInputType,
